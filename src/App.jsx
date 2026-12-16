@@ -2,8 +2,9 @@ import './App.css'
 // import { useState } from 'react';
 import Navbar from './Components/Navbar'
 // import ProductGrid from './Components/ProductGrid'
-import ProductFilter from './Components/ProductFilter'
-
+// import ProductFilter from './Components/ProductFilter'
+// import CartItemRow from './Components/CartItemRow'
+import OrderSummary from './Components/OrderSummary'
 
 function App() {
 
@@ -12,7 +13,9 @@ function App() {
       <Navbar />
       {/* <ProductCard /> */}
       {/* <ProductGrid /> */}
-      <ProductFilter />
+      {/* <ProductFilter /> */}
+      {/* <CartItemRow /> */}
+      <OrderSummary />
     </>
   )
 }
