@@ -1,0 +1,82 @@
+/* ProductFilters.css - the search box and the category pills above the grid. */
+.filters {
+    background: #f5f0e8;
+    border-bottom: 1px solid #e8dfc8;
+    padding: 24px 0;
+}
+
+.search-wrap {
+    position: relative;
+    max-width: 420px;
+    margin: 0 auto 16px;
+}
+
+.search-wrap input {
+    width: 100%;
+    padding: 10px 16px 10px 40px;
+    border: 1px solid #e8dfc8;
+    border-radius: 8px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    color: #1a2e1e;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.search-wrap input:focus {
+    border-color: #4e8c62;
+}
+
+.search-wrap input::placeholder {
+    color: #5a7060;
+}
+
+.search-wrap i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #5a7060;
+    font-size: 13px;
+}
+
+.filter-btn {
+    padding: 8px 20px;
+    border: 1px solid #e8dfc8;
+    border-radius: 50px;
+    background: #ffffff;
+    color: #1a2e1e;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+    border-color: #4e8c62;
+    color: #4e8c62;
+}
+
+.filter-btn.active {
+    background: #4e8c62;
+    border-color: #4e8c62;
+    color: #f5f0e8;
+}
+
+/* On a phone the pills would stack full width and push the products off the
+   screen, so they become one scrolling row instead. */
+@media (max-width: 575.98px) {
+    .filters .pills-row {
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .filter-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+}
