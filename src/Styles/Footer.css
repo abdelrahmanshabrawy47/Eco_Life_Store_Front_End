@@ -1,0 +1,48 @@
+.footer {
+  background: var(--forest-900);
+  color: var(--bone-50);
+  padding-block: var(--space-7);
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-7);
+}
+
+.footer__column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.footer__wordmark {
+  font: 700 20px/1.2 "Playfair Display", serif;
+  text-decoration: none;
+}
+
+.footer__wordmark span {
+  color: var(--terracotta);
+}
+
+.footer__heading {
+  font: var(--heading);
+}
+
+.footer a {
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: var(--space-1);
+}
+
+@media (max-width: 767px) {
+  .footer__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
