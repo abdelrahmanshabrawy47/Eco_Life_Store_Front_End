@@ -191,7 +191,7 @@ function CheckoutPage() {
             {pending ? 'Placing order...' : 'Place order'}
           </button>
         </div>
-        <OrderSummary subtotal={subtotal} itemCount={count} />
+        <OrderSummary subtotal={subtotal} itemCount={count} showCta={false} />
       </form>
     </section>
   )
