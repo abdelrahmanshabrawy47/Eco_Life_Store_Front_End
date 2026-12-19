@@ -345,6 +345,21 @@
   }
 }
 
+@media (max-width: 639px) {
+  .home-values__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .home-values__inner p {
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .home-values__inner p:last-child {
+    border-bottom: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-hero__cta,
   .home-category {
