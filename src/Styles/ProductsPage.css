@@ -1,0 +1,72 @@
+.products-page {
+  min-height: 520px;
+}
+
+.products-page > .t-display-l {
+  margin-top: var(--space-7);
+}
+
+.products-page__error {
+  margin-bottom: var(--space-4);
+  color: var(--danger);
+}
+
+.products-page__error button {
+  min-height: 44px;
+  margin-top: var(--space-2);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--ink);
+  padding-inline: var(--space-4);
+}
+
+.product-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-5);
+  padding-bottom: var(--space-7);
+}
+
+.product-skeleton {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  padding-bottom: var(--space-4);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.product-skeleton__image,
+.product-skeleton__line,
+.product-skeleton__pill,
+.product-detail__skeleton {
+  background: var(--bone-100);
+  border-radius: var(--radius-input);
+  animation: shimmer 1.2s linear infinite;
+}
+
+.product-skeleton__image {
+  aspect-ratio: 4 / 5;
+  border-radius: 0;
+}
+
+.product-skeleton__line,
+.product-skeleton__pill {
+  height: 16px;
+  margin: var(--space-3) var(--space-4) 0;
+}
+
+.product-skeleton__line--short {
+  width: 60%;
+}
+
+.product-skeleton__pill {
+  width: 88px;
+  height: 24px;
+}
+
+@keyframes shimmer {
+  50% {
+    opacity: .65;
+  }
+}

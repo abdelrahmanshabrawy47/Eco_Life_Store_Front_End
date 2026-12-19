@@ -1,11 +1,74 @@
+import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
+import EmptyState from '../Components/EmptyState'
+import { useProduct } from '../hooks/useProduct'
+import { formatEGP } from '../lib/format'
+import '../Styles/ProductPage.css'
 
 function ProductPage() {
   const { id } = useParams()
+  const { product, loading, error, retry } = useProduct(id)
+  const [toast, setToast] = useState('')
+
+  useEffect(() => {
+    if (!toast) return undefined
+    const timeoutId = window.setTimeout(() => setToast(''), 3000)
+    return () => window.clearTimeout(timeoutId)
+  }, [toast])
+
+  if (loading) {
+    return (
+      <section className="product-detail app-container" aria-label="Loading product">
+        <div className="product-detail__skeleton product-detail__image" />
+        <div className="product-detail__skeleton product-detail__text" />
+      </section>
+    )
+  }
+
+  if (error) {
+    return (
+      <section className="page-placeholder app-container" role="alert">
+        <div>
+          <p>{error}</p>
+          <button className="product-detail__action" type="button" onClick={retry}>Retry</button>
+        </div>
+      </section>
+    )
+  }
+
+  if (!product) {
+    return <EmptyState title="Product not found" actionLabel="Back to products" actionTo="/products" />
+  }
+
+  const stock = Number(product.stock)
+  const soldOut = stock === 0
+  const stockMessage = soldOut ? 'Sold out' : stock < 5 ? `Only ${stock} left` : 'In stock'
+
+  function handleAddToCart() {
+    setToast('Added to cart')
+  }
 
   return (
-    <section className="page-placeholder app-container">
-      <h1 className="page-placeholder__title">Product: {id}</h1>
+    <section className="product-detail app-container">
+      <div className="product-detail__media">
+        {product.image ? (
+          <img src={product.image} alt={product.name} />
+        ) : (
+          <div className="product-detail__fallback">{product.name?.charAt(0).toUpperCase()}</div>
+        )}
+      </div>
+      <div className="product-detail__content">
+        <p className="t-label">Product</p>
+        <h1 className="t-display-l">{product.name}</h1>
+        <p className="t-price">{formatEGP(product.price)}</p>
+        <p className={soldOut ? 'product-detail__stock product-detail__stock--sold-out' : 'product-detail__stock'}>{stockMessage}</p>
+        {product.material && <p><strong>Material:</strong> {product.material}</p>}
+        {product.eco_score != null && <p><strong>Eco score:</strong> {product.eco_score}</p>}
+        <button className="product-detail__action" type="button" disabled={soldOut} onClick={handleAddToCart}>
+          Add to cart
+        </button>
+      </div>
+      {toast && <div className="toast" role="status" aria-live="polite">{toast}</div>}
     </section>
   )
 }

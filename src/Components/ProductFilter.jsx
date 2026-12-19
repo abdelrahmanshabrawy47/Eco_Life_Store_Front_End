@@ -1,37 +1,41 @@
-// ProductFilters - the search box and the category pills above the grid.
-import '../Styles/ProductFilter.css' // css
-function ProductFilter(props) {
-    const { query, category, onQueryChange, onCategoryChange, categories } = props;
+import { useRef } from 'react'
+import '../Styles/ProductFilter.css'
 
-    return (
-        <section className="filters">
-            <div className="container">
-                <div className="search-wrap">
-                    <i className="fas fa-search"></i>
-                    <input
-                        type="search"
-                        value={query}
-                        placeholder="Search products..."
-                        aria-label="Search products"
-                        onChange={(event) => onQueryChange(event.target.value)}
-                    />
-                </div>
+function ProductFilter({ query, category, onQueryChange, onCategoryChange, categories }) {
+  const searchRef = useRef(null)
 
-                <div className="pills-row d-flex flex-wrap justify-content-center gap-2">
-                    {categories.map((item) => (
-                        <button
-                            key={item.id}
-                            type="button"
-                            className={item.id === category ? 'filter-btn active' : 'filter-btn'}
-                            onClick={() => onCategoryChange(item.id)}
-                        >
-                            {item.label}
-                        </button>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
+  return (
+    <section className="filter-bar" onClick={() => searchRef.current?.focus()}>
+      <div className="search-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6" />
+          <path d="m16 16 4 4" />
+        </svg>
+        <input
+          ref={searchRef}
+          type="search"
+          value={query}
+          placeholder="Search products"
+          aria-label="Search products"
+          onChange={(event) => onQueryChange(event.target.value)}
+        />
+      </div>
+
+      <div className="filter-pills" aria-label="Product categories">
+        {categories.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={item.id === category ? 'filter-pill filter-pill--active' : 'filter-pill'}
+            aria-pressed={item.id === category}
+            onClick={() => onCategoryChange(item.id)}
+          >
+            {item.name}
+          </button>
+        ))}
+      </div>
+    </section>
+  )
 }
 
-export default ProductFilter;
+export default ProductFilter

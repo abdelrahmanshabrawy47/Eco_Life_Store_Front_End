@@ -1,41 +1,42 @@
+import { Link } from 'react-router'
+import { formatEGP } from '../lib/format'
 import '../Styles/ProductCard.css'
-function ProductCard() {
-    return (
-        <div className="col-12 col-sm-6 col-lg-3">
-            <div className="product-card">
-                <div className="product-image">
-                    <div className="image-placeholder">صورة المنتج</div>
-                </div>
 
-                <div className="product-info">
-                    <h3 className="product-title">اسم المنتج</h3>
+function ProductCard({ product, categoryName, onAddToCart }) {
+  const soldOut = Number(product.stock) === 0
 
-                    <div className="product-price">EGP 0</div>
+  return (
+    <article className={soldOut ? 'product-card product-card--sold-out' : 'product-card'}>
+      <div className="product-card__image">
+        {product.image ? (
+          <img src={product.image} alt={product.name} />
+        ) : (
+          <div className="product-card__fallback">{product.name?.charAt(0).toUpperCase()}</div>
+        )}
+        {soldOut && <span className="product-card__sold-out">Sold out</span>}
+      </div>
 
-                    <div className="product-rating">
-                        <div className="stars">
-                            <i className="far fa-star"></i>
-                            <i className="far fa-star"></i>
-                            <i className="far fa-star"></i>
-                            <i className="far fa-star"></i>
-                            <i className="far fa-star"></i>
-                        </div>
-                        <span className="rating-count">(0 reviews)</span>
-                    </div>
-
-                    <div className="product-tags">
-                        <span className="product-tag">Tag</span>
-                    </div>
-
-                    <div className="product-actions">
-                        <button className="btn-add-cart" type="button">
-                            <i className="fas fa-cart-plus me-1"></i> Add to Cart
-                        </button>
-                    </div>
-                </div>
-            </div>
+      <div className="product-card__body">
+        <p className="product-card__category">{categoryName || 'Uncategorized'}</p>
+        <h2 className="product-card__title">
+          <Link to={`/products/${product.id}`}>{product.name}</Link>
+        </h2>
+        <p className="t-price">{formatEGP(product.price)}</p>
+        <div className="product-card__chips">
+          {product.material && <span className="product-card__chip">{product.material}</span>}
+          {product.eco_score != null && <span className="product-card__chip">ECO {product.eco_score}</span>}
         </div>
-    );
+        <button
+          className="product-card__action"
+          type="button"
+          disabled={soldOut}
+          onClick={() => onAddToCart(product)}
+        >
+          Add to cart
+        </button>
+      </div>
+    </article>
+  )
 }
 
-export default ProductCard;
+export default ProductCard
