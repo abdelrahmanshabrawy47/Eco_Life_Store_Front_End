@@ -1,11 +1,13 @@
-import { Outlet } from 'react-router'
+import { Outlet, useLocation } from 'react-router'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import '../Styles/Layout.css'
 import { useCartItems } from '../hooks/useCartItems'
+import AssistantButton from './Assistant/AssistantButton'
 
 function Layout() {
   const { count } = useCartItems()
+  const { pathname } = useLocation()
   return (
     <div className="app">
       <div className="announcement-bar" role="banner">
@@ -16,6 +18,7 @@ function Layout() {
       <main className="site-main">
         <Outlet />
       </main>
+      <AssistantButton key={pathname} />
       <Footer />
     </div>
   )
