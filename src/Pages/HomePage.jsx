@@ -75,6 +75,11 @@ function HomePage() {
               <div className="home-hero__wordmark">
                 <div className="home-hero__rule" aria-hidden="true" />
                 <span>Eco Life</span>
+                <ul className="home-hero__values">
+                  <li>Plastic-free packaging</li>
+                  <li>Free delivery over EGP 1,000</li>
+                  <li>Locally sourced</li>
+                </ul>
               </div>
             )}
           </div>

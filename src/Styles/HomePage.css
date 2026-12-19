@@ -97,8 +97,23 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: var(--space-4);
   color: var(--bone-50);
   font: var(--display-l);
+}
+
+.home-hero__wordmark .home-hero__rule {
+  margin-bottom: 0;
+}
+
+.home-hero__values {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--body);
+  text-align: center;
 }
 
 .home-values {
