@@ -51,9 +51,9 @@ function OrdersPage() {
         {orders.map((order) => {
           const status = String(order.status).toLowerCase()
           const paymentStatus = String(order.payment_status).toLowerCase()
-          const statusClass = status === 'cancelled' ? 'orders-page__badge--danger'
-            : status === 'processing' || paymentStatus === 'paid' ? 'orders-page__badge--forest'
-              : 'orders-page__badge--hairline'
+          const statusClass = status === 'cancelled' || status === 'failed' || paymentStatus === 'failed'
+            ? 'orders-page__badge--danger'
+            : 'orders-page__badge--forest'
 
           return (
             <Link className="order-card" to={`/orders/${order.id}`} key={order.id}>
@@ -61,10 +61,13 @@ function OrdersPage() {
                 <p className="t-label">Order</p>
                 <h2 className="t-heading">{order.order_number}</h2>
               </div>
-              <div>
+              <div className="order-card__date">
                 <p>{formatDate(order.placed_at)}</p>
+              </div>
+              <div className="order-card__status">
+                <p className="t-label">Status</p>
                 <span className={`orders-page__badge ${statusClass}`}>{order.status}</span>
-                <span className="orders-page__payment">{order.payment_status}</span>
+                <span className={`orders-page__payment ${statusClass}`}>{order.payment_status}</span>
               </div>
               <p className="t-price">{formatEGP(order.total)}</p>
             </Link>

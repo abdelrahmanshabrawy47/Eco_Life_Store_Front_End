@@ -12,7 +12,7 @@
 
 .order-card {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.2fr) auto;
   align-items: center;
   gap: var(--space-4);
   border: 1px solid var(--hairline);
@@ -25,27 +25,29 @@
 .orders-page__badge,
 .orders-page__payment {
   display: inline-block;
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--forest-900);
   border-radius: var(--radius-chip);
   margin-right: var(--space-2);
   padding: var(--space-1) var(--space-2);
   font: var(--label);
   text-transform: capitalize;
-}
-
-.orders-page__badge--forest {
-  border-color: var(--forest-900);
   background: var(--forest-900);
   color: var(--bone-50);
 }
 
+.orders-page__payment.orders-page__badge--danger,
 .orders-page__badge--danger {
   border-color: var(--danger);
+  background: transparent;
   color: var(--danger);
 }
 
-.orders-page__payment {
-  color: var(--ink-muted);
+.order-card__status .t-label {
+  margin-bottom: var(--space-2);
+}
+
+.order-card__status .orders-page__payment {
+  margin-top: var(--space-1);
 }
 
 @media (max-width: 575px) {
