@@ -103,7 +103,7 @@ function ProductsPage() {
           actionTo="/products"
         />
       ) : (
-        <ProductGrid products={filteredProducts} categories={categories} onAddToCart={() => undefined} />
+        <ProductGrid products={filteredProducts} categories={categories} />
       )}
     </section>
   )

@@ -1,20 +1,18 @@
-import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 import EmptyState from '../Components/EmptyState'
 import { useProduct } from '../hooks/useProduct'
 import { formatEGP } from '../lib/format'
 import '../Styles/ProductPage.css'
+import { useAuth } from '../hooks/useAuth'
+import { useCartItems } from '../hooks/useCartItems'
+import { useToast } from '../hooks/useToast'
 
 function ProductPage() {
   const { id } = useParams()
   const { product, loading, error, retry } = useProduct(id)
-  const [toast, setToast] = useState('')
-
-  useEffect(() => {
-    if (!toast) return undefined
-    const timeoutId = window.setTimeout(() => setToast(''), 3000)
-    return () => window.clearTimeout(timeoutId)
-  }, [toast])
+  const { user } = useAuth()
+  const { addItem } = useCartItems()
+  const { showToast } = useToast()
 
   if (loading) {
     return (
@@ -44,8 +42,13 @@ function ProductPage() {
   const soldOut = stock === 0
   const stockMessage = soldOut ? 'Sold out' : stock < 5 ? `Only ${stock} left` : 'In stock'
 
-  function handleAddToCart() {
-    setToast('Added to cart')
+  async function handleAddToCart() {
+    if (!user) {
+      showToast('Sign in to add items to your cart')
+      return
+    }
+    await addItem(product)
+    showToast('Added to cart')
   }
 
   return (
@@ -68,7 +71,6 @@ function ProductPage() {
           Add to cart
         </button>
       </div>
-      {toast && <div className="toast" role="status" aria-live="polite">{toast}</div>}
     </section>
   )
 }

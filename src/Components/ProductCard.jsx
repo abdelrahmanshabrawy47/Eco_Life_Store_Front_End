@@ -1,9 +1,24 @@
 import { Link } from 'react-router'
 import { formatEGP } from '../lib/format'
+import { useAuth } from '../hooks/useAuth'
+import { useCartItems } from '../hooks/useCartItems'
+import { useToast } from '../hooks/useToast'
 import '../Styles/ProductCard.css'
 
 function ProductCard({ product, categoryName, onAddToCart }) {
+  const { user } = useAuth()
+  const { addItem } = useCartItems()
+  const { showToast } = useToast()
   const soldOut = Number(product.stock) === 0
+
+  async function handleAddToCart() {
+    if (!user) {
+      showToast('Sign in to add items to your cart')
+      return
+    }
+    await addItem(product)
+    showToast('Added to cart')
+  }
 
   return (
     <article className={soldOut ? 'product-card product-card--sold-out' : 'product-card'}>
@@ -30,7 +45,7 @@ function ProductCard({ product, categoryName, onAddToCart }) {
           className="product-card__action"
           type="button"
           disabled={soldOut}
-          onClick={() => onAddToCart(product)}
+          onClick={onAddToCart || handleAddToCart}
         >
           Add to cart
         </button>

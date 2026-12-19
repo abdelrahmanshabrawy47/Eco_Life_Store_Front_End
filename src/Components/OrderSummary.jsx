@@ -1,35 +1,33 @@
+import { Link } from 'react-router'
+import { formatEGP } from '../lib/format'
 import '../Styles/OrderSummary.css'
-function OrderSummary() {
-    return (
-        <div className="summary-panel">
-            <div className="summary-header">
-                <h3>Order Summary</h3>
-                <p>Prices include VAT where applicable</p>
-            </div>
 
-            <div className="summary-body">
-                <div className="summary-row">
-                    <span className="summary-label">Subtotal</span>
-                    <span className="summary-val">EGP 0</span>
-                </div>
-
-                <div className="summary-row">
-                    <span className="summary-label">Shipping</span>
-                    <span className="summary-val">EGP 0</span>
-                </div>
-
-                <div className="summary-total-row">
-                    <span className="summary-total-label">Total</span>
-                    <span className="summary-total-val">EGP 0</span>
-                </div>
-            </div>
-
-            <div className="summary-actions">
-                <button className="checkout-btn" type="button">
-                    Checkout
-                </button>
-            </div>
-        </div>
-    );
+function OrderSummary({ subtotal, itemCount }) {
+  return (
+    <aside className="order-summary">
+      <h2 className="t-heading">Order summary</h2>
+      <div className="order-summary__row">
+        <span>Items</span>
+        <strong>{itemCount}</strong>
+      </div>
+      <div className="order-summary__row">
+        <span>Subtotal</span>
+        <strong className="t-price">{formatEGP(subtotal)}</strong>
+      </div>
+      <div className="order-summary__total">
+        <span>Total</span>
+        <strong className="t-heading">{formatEGP(subtotal)}</strong>
+      </div>
+      <Link
+        className={itemCount === 0 ? 'order-summary__cta order-summary__cta--disabled' : 'order-summary__cta'}
+        to={itemCount === 0 ? '#' : '/checkout'}
+        aria-disabled={itemCount === 0}
+        onClick={(event) => itemCount === 0 && event.preventDefault()}
+      >
+        Proceed to checkout
+      </Link>
+    </aside>
+  )
 }
-export default OrderSummary;
+
+export default OrderSummary
