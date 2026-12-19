@@ -114,6 +114,14 @@
   font-weight: 600;
 }
 
+.header__account-button,
+.header__mobile-account {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
 .header__menu-button,
 .header__mobile-nav {
   display: none;

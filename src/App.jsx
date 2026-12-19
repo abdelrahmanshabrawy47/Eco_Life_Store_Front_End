@@ -11,6 +11,7 @@ import OrdersPage from './Pages/OrdersPage'
 import OrderPage from './Pages/OrderPage'
 import AddressesPage from './Pages/AddressesPage'
 import NotFoundPage from './Pages/NotFoundPage'
+import RequireAuth from './Components/RequireAuth'
 import './App.css'
 
 function App() {
@@ -21,12 +22,12 @@ function App() {
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/products/:id" element={<ProductPage />} />
         <Route path="/cart" element={<CartPage />} />
-        <Route path="/checkout" element={<CheckoutPage />} />
+        <Route path="/checkout" element={<RequireAuth><CheckoutPage /></RequireAuth>} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route path="/orders" element={<OrdersPage />} />
-        <Route path="/orders/:id" element={<OrderPage />} />
-        <Route path="/addresses" element={<AddressesPage />} />
+        <Route path="/orders" element={<RequireAuth><OrdersPage /></RequireAuth>} />
+        <Route path="/orders/:id" element={<RequireAuth><OrderPage /></RequireAuth>} />
+        <Route path="/addresses" element={<RequireAuth><AddressesPage /></RequireAuth>} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

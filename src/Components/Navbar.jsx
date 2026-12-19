@@ -1,12 +1,21 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router'
+import { Link, NavLink, useNavigate } from 'react-router'
+import { useAuth } from '../hooks/useAuth'
 import '../Styles/Navbar.css'
 
 function Navbar({ cartCount }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
 
   function closeMenu() {
     setMenuOpen(false)
+  }
+
+  async function handleLogout() {
+    closeMenu()
+    await logout()
+    navigate('/login')
   }
 
   return (
@@ -32,7 +41,13 @@ function Navbar({ cartCount }) {
             </svg>
             <span className="header__cart-count">{cartCount}</span>
           </Link>
-          <Link className="header__account" to="/login">Account</Link>
+          {user ? (
+            <button className="header__account header__account-button" type="button" onClick={handleLogout}>
+              {user.name?.split(' ')[0]} · Log out
+            </button>
+          ) : (
+            <Link className="header__account" to="/login">Sign in</Link>
+          )}
           <button
             className="header__menu-button"
             type="button"
@@ -52,7 +67,13 @@ function Navbar({ cartCount }) {
         <NavLink className="header__nav-link" to="/products" onClick={closeMenu}>Products</NavLink>
         <NavLink className="header__nav-link" to="/cart" onClick={closeMenu}>Cart</NavLink>
         <NavLink className="header__nav-link" to="/orders" onClick={closeMenu}>Orders</NavLink>
-        <NavLink className="header__nav-link" to="/login" onClick={closeMenu}>Account</NavLink>
+        {user ? (
+          <button className="header__nav-link header__mobile-account" type="button" onClick={handleLogout}>
+            Log out
+          </button>
+        ) : (
+          <NavLink className="header__nav-link" to="/login" onClick={closeMenu}>Sign in</NavLink>
+        )}
       </nav>
     </header>
   )
