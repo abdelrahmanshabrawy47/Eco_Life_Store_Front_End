@@ -6,13 +6,15 @@ import { api } from '../lib/api'
 import { formatEGP } from '../lib/format'
 import { useCartItems } from '../hooks/useCartItems'
 import { useToast } from '../hooks/useToast'
+import AddressForm from '../Components/AddressForm'
 import '../Styles/CheckoutPage.css'
 
 function CheckoutPage() {
-  const { subtotal, count, refresh } = useCartItems()
+  const { subtotal, count, refresh, clearCart } = useCartItems()
   const { showToast } = useToast()
   const [addresses, setAddresses] = useState([])
   const [selectedAddressId, setSelectedAddressId] = useState('')
+  const [deliveryMode, setDeliveryMode] = useState('saved')
   const [loading, setLoading] = useState(true)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
@@ -28,6 +30,9 @@ function CheckoutPage() {
           setAddresses(availableAddresses)
           const defaultAddress = availableAddresses.find((address) => address.is_default)
           setSelectedAddressId(defaultAddress?.id ? String(defaultAddress.id) : '')
+          if (availableAddresses.length === 0) {
+            setDeliveryMode('new')
+          }
           setLoading(false)
         }
       } catch (requestError) {
@@ -41,6 +46,20 @@ function CheckoutPage() {
     return () => controller.abort()
   }, [])
 
+  async function createDeliveryAddress(addressDetails) {
+    const response = await api.post('/addresses', addressDetails)
+    const address = response.data
+
+    if (!address?.id) {
+      throw new Error('The address was saved, but the server did not return its ID. Please refresh checkout.')
+    }
+
+    setAddresses((currentAddresses) => [...currentAddresses, address])
+    setSelectedAddressId(String(address.id))
+    setDeliveryMode('saved')
+    showToast('Delivery address saved')
+  }
+
   async function submitOrder(event) {
     event.preventDefault()
     setPending(true)
@@ -52,8 +71,13 @@ function CheckoutPage() {
         payment_method: 'cash_on_delivery',
       })
       setSuccessOrder(response.data)
-      await refresh()
-      showToast('Order placed')
+      try {
+        await clearCart()
+        showToast('Order placed')
+      } catch (clearError) {
+        await refresh()
+        showToast(`Order placed, but the cart could not be cleared: ${clearError.message}`)
+      }
     } catch (requestError) {
       if (requestError.status === 422 && requestError.message === 'The cart is empty.') {
         setError('The cart is empty.')
@@ -63,10 +87,19 @@ function CheckoutPage() {
         await refresh()
       } else if (requestError.status === 403 && requestError.message === 'Address does not belong to the authenticated user.') {
         setError(requestError.message)
-        const response = await api.get('/addresses')
-        setAddresses(Array.isArray(response.data) ? response.data : [])
+        try {
+          const response = await api.get('/addresses')
+          const availableAddresses = Array.isArray(response.data) ? response.data : []
+          setAddresses(availableAddresses)
+          const defaultAddress = availableAddresses.find((address) => address.is_default)
+          setSelectedAddressId(defaultAddress?.id ? String(defaultAddress.id) : '')
+        } catch (refreshError) {
+          setError(`${requestError.message} Address refresh failed: ${refreshError.message}`)
+        }
+        showToast(requestError.message)
       } else {
         setError(requestError.message)
+        showToast(requestError.message)
       }
     } finally {
       setPending(false)
@@ -107,27 +140,45 @@ function CheckoutPage() {
       )}
       <form className="checkout-page__layout" onSubmit={submitOrder}>
         <div className="checkout-page__panel">
-          <h2 className="t-heading">Delivery address</h2>
-          {addresses.length === 0 ? (
-            <p>No addresses available. <Link to="/addresses">Add an address</Link></p>
-          ) : (
-            <div className="checkout-addresses">
-              {addresses.map((address) => (
-                <label className="checkout-address" key={address.id}>
-                  <input
-                    type="radio"
-                    name="address"
-                    value={address.id}
-                    checked={selectedAddressId === String(address.id)}
-                    onChange={() => setSelectedAddressId(String(address.id))}
-                  />
-                  <span>
-                    <strong>{address.recipient_name}</strong>
-                    <span>{address.street}, {address.city} {address.postal_code}</span>
-                    <span>{address.phone}</span>
-                  </span>
-                </label>
-              ))}
+          <h2 className="t-heading">Delivery details</h2>
+          {addresses.map((address) => (
+            <label className="checkout-address" key={address.id}>
+              <input
+                type="radio"
+                name="address"
+                value={address.id}
+                checked={deliveryMode === 'saved' && selectedAddressId === String(address.id)}
+                onChange={() => {
+                  setDeliveryMode('saved')
+                  setSelectedAddressId(String(address.id))
+                }}
+              />
+              <span>
+                <strong>{address.recipient_name}</strong>
+                <span>{address.street}, {address.city} {address.postal_code}</span>
+                <span>{address.phone}</span>
+              </span>
+            </label>
+          ))}
+          {addresses.length > 0 && (
+            <label className="checkout-address checkout-address--new">
+              <input
+                type="radio"
+                name="address"
+                checked={deliveryMode === 'new'}
+                onChange={() => setDeliveryMode('new')}
+              />
+              <span>Deliver to a new address</span>
+            </label>
+          )}
+          {deliveryMode === 'new' && (
+            <div className="checkout-page__new-address">
+              <AddressForm
+                key="checkout-new-address"
+                onSubmit={createDeliveryAddress}
+                onCancel={addresses.length > 0 ? () => setDeliveryMode('saved') : undefined}
+                submitLabel="Save delivery address"
+              />
             </div>
           )}
           <h2 className="t-heading">Payment method</h2>
@@ -135,7 +186,7 @@ function CheckoutPage() {
           <button
             className="checkout-page__submit"
             type="submit"
-            disabled={pending || !selectedAddressId || addresses.length === 0}
+            disabled={pending || deliveryMode === 'new' || !selectedAddressId}
           >
             {pending ? 'Placing order...' : 'Place order'}
           </button>

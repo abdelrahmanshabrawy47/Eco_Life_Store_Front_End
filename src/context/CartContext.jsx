@@ -82,9 +82,16 @@ export function CartProvider({ children }) {
     await refresh()
   }, [refresh])
 
+  const clearCart = useCallback(async () => {
+    const response = await api.get('/cart-items')
+    const serverItems = Array.isArray(response.data) ? response.data : []
+    await Promise.all(serverItems.map((item) => api.delete(`/cart-items/${item.id}`)))
+    await refresh()
+  }, [refresh])
+
   const value = useMemo(
-    () => ({ items, count, subtotal, loading, error, addItem, updateQuantity, removeItem, refresh }),
-    [items, count, subtotal, loading, error, refresh, addItem, updateQuantity, removeItem],
+    () => ({ items, count, subtotal, loading, error, addItem, updateQuantity, removeItem, clearCart, refresh }),
+    [items, count, subtotal, loading, error, refresh, addItem, updateQuantity, removeItem, clearCart],
   )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

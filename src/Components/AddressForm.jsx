@@ -9,7 +9,7 @@ const EMPTY_ADDRESS = {
   is_default: false,
 }
 
-function AddressForm({ address, onSubmit, onCancel }) {
+function AddressForm({ address, onSubmit, onCancel, submitLabel = 'Save address' }) {
   const [form, setForm] = useState(address || EMPTY_ADDRESS)
   const [pending, setPending] = useState(false)
   const [errors, setErrors] = useState({})
@@ -67,7 +67,7 @@ function AddressForm({ address, onSubmit, onCancel }) {
         Default address
       </label>
       <div className="address-form__actions">
-        <button type="submit" disabled={pending}>{pending ? 'Saving...' : 'Save address'}</button>
+        <button type="submit" disabled={pending}>{pending ? 'Saving...' : submitLabel}</button>
         {onCancel && <button type="button" onClick={onCancel}>Cancel</button>}
       </div>
     </form>
