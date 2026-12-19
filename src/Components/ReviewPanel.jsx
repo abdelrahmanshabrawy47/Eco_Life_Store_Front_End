@@ -1,7 +1,7 @@
 import OrderSummary from './OrderSummary'
 import './ReviewPanel.css'
 
-function ReviewPanel({ subtotal, itemCount, pending, disabled }) {
+function ReviewPanel({ subtotal, itemCount, pending, disabled, onPlaceOrder }) {
   return (
     <div className="checkout-page__review">
       <OrderSummary subtotal={subtotal} itemCount={itemCount} showCta={false} />
@@ -10,8 +10,9 @@ function ReviewPanel({ subtotal, itemCount, pending, disabled }) {
         <p className="checkout-payment">Cash on delivery</p>
         <button
           className="checkout-page__submit"
-          type="submit"
+          type="button"
           disabled={pending || disabled}
+          onClick={onPlaceOrder}
         >
           {pending ? 'Placing order...' : 'Place order'}
         </button>

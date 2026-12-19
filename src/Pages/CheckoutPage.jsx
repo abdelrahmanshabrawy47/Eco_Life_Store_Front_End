@@ -60,8 +60,7 @@ function CheckoutPage() {
     showToast('Delivery address saved')
   }
 
-  async function submitOrder(event) {
-    event.preventDefault()
+  async function submitOrder() {
     setPending(true)
     setError('')
 
@@ -131,7 +130,7 @@ function CheckoutPage() {
           {error === 'The cart is empty.' && <Link to="/cart">Return to cart</Link>}
         </div>
       )}
-      <form className="checkout-page__layout" onSubmit={submitOrder}>
+      <div className="checkout-page__layout">
         <AddressPicker
           addresses={addresses}
           deliveryMode={deliveryMode}
@@ -149,8 +148,9 @@ function CheckoutPage() {
           itemCount={count}
           pending={pending}
           disabled={deliveryMode === 'new' || !selectedAddressId}
+          onPlaceOrder={submitOrder}
         />
-      </form>
+      </div>
     </section>
   )
 }
