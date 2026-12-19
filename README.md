@@ -1,16 +1,75 @@
-# React + Vite
+# Eco Life Store
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Eco Life Store is a React and Vite frontend for browsing sustainable products, managing a shopping cart and addresses, checkout, and order history.
 
-Currently, two official plugins are available:
+## Technologies
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React
+- Vite
+- React Router
+- Plain CSS
+- Laravel API
 
-## React Compiler
+## Installation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+```
 
-## Expanding the ESLint configuration
+Create the local environment file if it does not exist:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```env
+VITE_API_URL=http://127.0.0.1:8000/api
+```
+
+## Development
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+Run validation:
+
+```bash
+npm run build
+npm run lint
+```
+
+## API configuration
+
+Set `VITE_API_URL` in `.env.local`:
+
+```env
+VITE_API_URL=http://127.0.0.1:8000/api
+```
+
+The frontend sends JSON requests to the Laravel API. Protected requests use `eco_token` from local storage as a bearer token.
+
+## Backend startup
+
+Start the Laravel backend from its repository with its configured database and development server. The frontend expects the API at `http://127.0.0.1:8000/api` and allows the Vite origin `http://localhost:5173`.
+
+The database starts empty and has no seeders. Create categories and products through the backend Blade admin.
+
+## Demo flow
+
+1. Start the Laravel API.
+2. Start the Vite frontend.
+3. Open the backend Blade admin at `/admin/login`.
+4. Create 2–3 categories.
+5. Create 6–8 products.
+6. Register a new user.
+7. Browse products.
+8. Search products.
+9. Filter by category.
+10. Open a product.
+11. Add the product to the cart.
+12. Change quantity.
+13. Add an address.
+14. Checkout using cash on delivery.
+15. View the order.
+16. Log out.
+17. Log in again.
+18. Confirm the order still appears.

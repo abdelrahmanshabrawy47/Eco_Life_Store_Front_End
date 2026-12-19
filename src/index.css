@@ -130,6 +130,36 @@ a {
   font: var(--price);
 }
 
+.toast {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 100;
+  border-radius: var(--radius-input);
+  background: var(--forest-900);
+  color: var(--bone-50);
+  box-shadow: var(--shadow-3);
+  padding: var(--space-4);
+}
+
+@media (max-width: 767px) {
+  .toast {
+    right: var(--space-4);
+    bottom: var(--space-4);
+    left: var(--space-4);
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @media (max-width: 767px) {
   .t-display-xl {
     font-size: 40px;

@@ -62,27 +62,8 @@
   height: 320px;
 }
 
-.toast {
-  position: fixed;
-  right: var(--space-5);
-  bottom: var(--space-5);
-  z-index: 100;
-  border-radius: var(--radius-input);
-  background: var(--forest-900);
-  color: var(--bone-50);
-  box-shadow: var(--shadow-3);
-  padding: var(--space-4);
-}
-
 @media (max-width: 767px) {
   .product-detail {
     grid-template-columns: 1fr;
-  }
-
-  .toast {
-    right: var(--space-4);
-    bottom: var(--space-4);
-    left: var(--space-4);
-    text-align: center;
   }
 }
