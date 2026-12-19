@@ -15,9 +15,9 @@
 
 .app-container {
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin-inline: auto;
-  padding-inline: var(--space-4);
+  padding-inline: var(--space-5);
 }
 
 .wordmark {
@@ -125,12 +125,6 @@
 .header__menu-button,
 .header__mobile-nav {
   display: none;
-}
-
-@media (min-width: 768px) {
-  .app-container {
-    padding-inline: var(--space-5);
-  }
 }
 
 @media (max-width: 767px) {

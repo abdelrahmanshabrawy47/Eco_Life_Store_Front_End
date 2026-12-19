@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap');
 
 :root {
+  --content-max: 1200px;
   --forest-900: #0E261A;
   --forest-700: #163A28;
   --forest-500: #2F6B4F;

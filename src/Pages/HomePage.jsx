@@ -4,6 +4,7 @@ import EmptyState from '../Components/EmptyState'
 import ProductGrid from '../Components/ProductGrid'
 import { useProducts } from '../hooks/useProducts'
 import { api } from '../lib/api'
+import { formatEGP } from '../lib/format'
 import '../Styles/HomePage.css'
 
 function HomePage() {
@@ -44,17 +45,39 @@ function HomePage() {
     () => products.slice(0, 8),
     [products],
   )
+  const heroProduct = useMemo(
+    () => products.find((product) => product.image),
+    [products],
+  )
 
   return (
     <>
       <section className="home-hero">
         <div className="home-hero__inner app-container">
-          <div className="home-hero__rule" aria-hidden="true" />
-          <h1 className="t-display-xl">Live lightly.<br />Choose beautifully.</h1>
-          <p className="home-hero__copy">
-            Sustainable essentials for a thoughtful home and a lighter everyday footprint.
-          </p>
-          <Link className="home-hero__cta" to="/products">Browse products</Link>
+          <div className="home-hero__content">
+            <div className="home-hero__rule" aria-hidden="true" />
+            <h1 className="t-display-xl">Live lightly. Choose beautifully.</h1>
+            <p className="home-hero__copy">
+              Sustainable essentials for a thoughtful home and a lighter everyday footprint.
+            </p>
+            <Link className="home-hero__cta" to="/products">Browse products</Link>
+          </div>
+          <div className="home-hero__panel">
+            {heroProduct ? (
+              <>
+                <img src={heroProduct.image} alt={heroProduct.name} />
+                <div className="home-hero__product-label">
+                  <span>{heroProduct.name}</span>
+                  <span>{formatEGP(heroProduct.price)}</span>
+                </div>
+              </>
+            ) : (
+              <div className="home-hero__wordmark">
+                <div className="home-hero__rule" aria-hidden="true" />
+                <span>Eco Life</span>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
@@ -66,71 +89,83 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="home-section app-container">
-        <div className="home-section__header">
-          <h2 className="t-display-m">Shop by category</h2>
+      <section className="home-section home-section--categories">
+        <div className="home-section__inner app-container">
+          <div className="home-section__header">
+            <h2 className="t-display-m">Shop by category</h2>
+          </div>
+          {categoriesLoading ? (
+            <div className="home-category-skeletons" aria-label="Loading categories">
+              {Array.from({ length: 6 }, (_, index) => (
+                <div className="home-category-skeleton" key={index} />
+              ))}
+            </div>
+          ) : categoriesError ? (
+            <div className="home-section__error" role="alert">
+              <p>{categoriesError}</p>
+              <button type="button" onClick={() => {
+                setCategoriesLoading(true)
+                setCategoriesRetryCount((count) => count + 1)
+              }}>
+                Retry
+              </button>
+            </div>
+          ) : displayedCategories.length === 0 ? (
+            <EmptyState title="No categories available" />
+          ) : (
+            <div className="home-categories">
+              {displayedCategories.map((category) => (
+                <Link className="home-category" key={category.id} to={`/products?category=${category.id}`}>
+                  <span>{category.name}</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M14 7l5 5-5 5" />
+                  </svg>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
-        {categoriesLoading ? (
-          <div className="home-category-skeletons" aria-label="Loading categories">
-            {Array.from({ length: 6 }, (_, index) => (
-              <div className="home-category-skeleton" key={index} />
-            ))}
-          </div>
-        ) : categoriesError ? (
-          <div className="home-section__error" role="alert">
-            <p>{categoriesError}</p>
-            <button type="button" onClick={() => {
-              setCategoriesLoading(true)
-              setCategoriesRetryCount((count) => count + 1)
-            }}>
-              Retry
-            </button>
-          </div>
-        ) : displayedCategories.length === 0 ? (
-          <EmptyState title="No categories available" />
-        ) : (
-          <div className="home-categories">
-            {displayedCategories.map((category) => (
-              <Link className="home-category" key={category.id} to={`/products?category=${category.id}`}>
-                <span>{category.name}</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14M14 7l5 5-5 5" />
-                </svg>
-              </Link>
-            ))}
-          </div>
-        )}
       </section>
 
-      <section className="home-section app-container">
-        <div className="home-section__header">
-          <h2 className="t-display-m">New arrivals</h2>
-          <Link className="home-section__view-all" to="/products">View all</Link>
+      <section className="home-brand-band">
+        <div className="home-brand-band__inner app-container">
+          <div className="home-hero__rule" aria-hidden="true" />
+          <h2 className="t-display-l">Everything here is chosen to leave less behind.</h2>
+          <p>No plastic in the packaging, no filler in the catalogue.</p>
         </div>
-        {productsLoading ? (
-          <div className="home-product-skeletons" aria-label="Loading new arrivals">
-            {Array.from({ length: 8 }, (_, index) => (
-              <div className="home-product-skeleton" key={index}>
-                <div className="home-product-skeleton__image" />
-                <div className="home-product-skeleton__line" />
-                <div className="home-product-skeleton__line home-product-skeleton__line--short" />
-              </div>
-            ))}
+      </section>
+
+      <section className="home-section home-section--arrivals">
+        <div className="home-section__inner app-container">
+          <div className="home-section__header">
+            <h2 className="t-display-m">New arrivals</h2>
+            <Link className="home-section__view-all" to="/products">View all</Link>
           </div>
-        ) : productsError ? (
-          <div className="home-section__error" role="alert">
-            <p>{productsError}</p>
-            <button type="button" onClick={retryProducts}>Retry</button>
-          </div>
-        ) : newArrivals.length === 0 ? (
-          <EmptyState title="No new arrivals" />
-        ) : (
-          <ProductGrid
-            products={newArrivals}
-            categories={categories}
-            gridClassName="home-product-grid"
-          />
-        )}
+          {productsLoading ? (
+            <div className="home-product-skeletons" aria-label="Loading new arrivals">
+              {Array.from({ length: 8 }, (_, index) => (
+                <div className="home-product-skeleton" key={index}>
+                  <div className="home-product-skeleton__image" />
+                  <div className="home-product-skeleton__line" />
+                  <div className="home-product-skeleton__line home-product-skeleton__line--short" />
+                </div>
+              ))}
+            </div>
+          ) : productsError ? (
+            <div className="home-section__error" role="alert">
+              <p>{productsError}</p>
+              <button type="button" onClick={retryProducts}>Retry</button>
+            </div>
+          ) : newArrivals.length === 0 ? (
+            <EmptyState title="No new arrivals" />
+          ) : (
+            <ProductGrid
+              products={newArrivals}
+              categories={categories}
+              gridClassName="home-product-grid"
+            />
+          )}
+        </div>
       </section>
     </>
   )
