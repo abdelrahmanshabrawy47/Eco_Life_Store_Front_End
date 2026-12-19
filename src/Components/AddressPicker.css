@@ -1,0 +1,26 @@
+.checkout-page__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  padding: var(--space-5);
+}
+
+.checkout-address {
+  min-height: 44px;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-input);
+  padding: var(--space-4);
+  cursor: pointer;
+}
+
+.checkout-address > span {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}

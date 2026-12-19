@@ -1,0 +1,61 @@
+.assistant-panel__quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0 var(--space-4) var(--space-3);
+}
+
+.assistant-panel__quick-replies button {
+  min-height: 44px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--bone-50);
+  color: var(--forest-900);
+  padding-inline: var(--space-3);
+  font: var(--label);
+  cursor: pointer;
+}
+
+.assistant-panel__form {
+  display: flex;
+  gap: var(--space-2);
+  border-top: 1px solid var(--hairline);
+  padding: var(--space-3);
+}
+
+.assistant-panel__form input {
+  min-width: 0;
+  height: 44px;
+  flex: 1;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-input);
+  background: var(--surface);
+  color: var(--ink);
+  padding-inline: var(--space-3);
+}
+
+.assistant-panel__form button {
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: var(--forest-900);
+  color: var(--bone-50);
+  padding-inline: var(--space-3);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.assistant-panel__form button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.assistant-panel__visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}

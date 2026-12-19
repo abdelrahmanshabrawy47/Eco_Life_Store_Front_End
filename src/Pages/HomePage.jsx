@@ -1,5 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import HomeCategories from '../Components/HomeCategories'
+import HomeValues from '../Components/HomeValues'
 import EmptyState from '../Components/EmptyState'
 import ProductGrid from '../Components/ProductGrid'
 import { useProducts } from '../hooks/useProducts'
@@ -37,18 +39,8 @@ function HomePage() {
     return () => controller.abort()
   }, [categoriesRetryCount])
 
-  const displayedCategories = useMemo(
-    () => categories.slice(0, 6),
-    [categories],
-  )
-  const newArrivals = useMemo(
-    () => products.slice(0, 8),
-    [products],
-  )
-  const heroProduct = useMemo(
-    () => products.find((product) => product.image),
-    [products],
-  )
+  const newArrivals = products.slice(0, 8)
+  const heroProduct = products.find((product) => product.image)
 
   return (
     <>
@@ -86,51 +78,16 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="home-values" aria-label="Store values">
-        <div className="home-values__inner app-container">
-          <p><span>Delivery</span>Free delivery over EGP 1,000</p>
-          <p><span>Packaging</span>Plastic-free packaging</p>
-          <p><span>Source</span>Locally sourced</p>
-        </div>
-      </section>
-
-      <section className="home-section home-section--categories">
-        <div className="home-section__inner app-container">
-          <div className="home-section__header">
-            <h2 className="t-display-m">Shop by category</h2>
-          </div>
-          {categoriesLoading ? (
-            <div className="home-category-skeletons" aria-label="Loading categories">
-              {Array.from({ length: 6 }, (_, index) => (
-                <div className="home-category-skeleton" key={index} />
-              ))}
-            </div>
-          ) : categoriesError ? (
-            <div className="home-section__error" role="alert">
-              <p>{categoriesError}</p>
-              <button type="button" onClick={() => {
-                setCategoriesLoading(true)
-                setCategoriesRetryCount((count) => count + 1)
-              }}>
-                Retry
-              </button>
-            </div>
-          ) : displayedCategories.length === 0 ? (
-            <EmptyState title="No categories available" />
-          ) : (
-            <div className="home-categories">
-              {displayedCategories.map((category) => (
-                <Link className="home-category" key={category.id} to={`/products?category=${category.id}`}>
-                  <span>{category.name}</span>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M5 12h14M14 7l5 5-5 5" />
-                  </svg>
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+      <HomeValues />
+      <HomeCategories
+        categories={categories}
+        loading={categoriesLoading}
+        error={categoriesError}
+        onRetry={() => {
+          setCategoriesLoading(true)
+          setCategoriesRetryCount((count) => count + 1)
+        }}
+      />
 
       <section className="home-brand-band">
         <div className="home-brand-band__inner app-container">

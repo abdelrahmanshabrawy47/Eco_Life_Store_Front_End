@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import AssistantMessage from './AssistantMessage'
+import AssistantComposer from './AssistantComposer'
+import AssistantMessageList from './AssistantMessageList'
 import { useAuth } from '../../hooks/useAuth'
 import { useCartItems } from '../../hooks/useCartItems'
 import { useToast } from '../../hooks/useToast'
 import { api } from '../../lib/api'
 import { replyTo } from '../../lib/assistant'
-
-const QUICK_REPLIES = ['Delivery', 'Returns', 'Find a product', 'My orders']
 
 function AssistantPanel({ onClose }) {
   const { user } = useAuth()
@@ -23,7 +22,6 @@ function AssistantPanel({ onClose }) {
   const [typing, setTyping] = useState(false)
   const [awaitingProductQuery, setAwaitingProductQuery] = useState(false)
   const inputRef = useRef(null)
-  const bottomRef = useRef(null)
   const nextMessageId = useRef(1)
   const busyRef = useRef(false)
   const mountedRef = useRef(false)
@@ -46,10 +44,6 @@ function AssistantPanel({ onClose }) {
       window.removeEventListener('keydown', handleKeyDown)
     }
   }, [onClose])
-
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView?.({ block: 'end' })
-  }, [messages, typing])
 
   async function sendMessage(rawText) {
     const text = rawText.trim()
@@ -130,11 +124,6 @@ function AssistantPanel({ onClose }) {
     }
   }
 
-  function handleSubmit(event) {
-    event.preventDefault()
-    sendMessage(input)
-  }
-
   return (
     <section className="assistant-panel" id="eco-life-assistant" aria-label="Eco Life assistant">
       <header className="assistant-panel__header">
@@ -146,49 +135,20 @@ function AssistantPanel({ onClose }) {
         </button>
       </header>
 
-      <div className="assistant-panel__messages" aria-live="polite">
-        {messages.map((message) => (
-          <AssistantMessage
-            key={message.id}
-            message={message}
-            onAddProduct={handleAddProduct}
-          />
-        ))}
-        {typing && (
-          <p className="assistant-panel__typing" role="status">Eco Life assistant is typing…</p>
-        )}
-        <div ref={bottomRef} />
-      </div>
+      <AssistantMessageList
+        messages={messages}
+        typing={typing}
+        onAddProduct={handleAddProduct}
+      />
 
-      {messages.length === 1 && (
-        <div className="assistant-panel__quick-replies" aria-label="Quick questions">
-          {QUICK_REPLIES.map((quickReply) => (
-            <button
-              type="button"
-              key={quickReply}
-              disabled={typing}
-              onClick={() => sendMessage(quickReply)}
-            >
-              {quickReply}
-            </button>
-          ))}
-        </div>
-      )}
-
-      <form className="assistant-panel__form" onSubmit={handleSubmit}>
-        <label className="assistant-panel__visually-hidden" htmlFor="assistant-message">
-          Message the Eco Life assistant
-        </label>
-        <input
-          id="assistant-message"
-          ref={inputRef}
-          value={input}
-          onChange={(event) => setInput(event.target.value)}
-          placeholder="Ask a question"
-          autoComplete="off"
-        />
-        <button type="submit" disabled={typing || !input.trim()}>Send</button>
-      </form>
+      <AssistantComposer
+        showQuickReplies={messages.length === 1}
+        typing={typing}
+        input={input}
+        inputRef={inputRef}
+        onInputChange={setInput}
+        onSendMessage={sendMessage}
+      />
     </section>
   )
 }

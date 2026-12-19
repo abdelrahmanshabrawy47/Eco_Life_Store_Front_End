@@ -1,0 +1,35 @@
+.checkout-page__review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.checkout-review-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  padding: var(--space-5);
+}
+
+.checkout-payment {
+  color: var(--ink-muted);
+}
+
+.checkout-page__submit {
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: var(--forest-900);
+  color: var(--bone-50);
+  padding-inline: var(--space-5);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.checkout-page__submit:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}

@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import OrderSummary from '../Components/OrderSummary'
+import AddressPicker from '../Components/AddressPicker'
 import EmptyState from '../Components/EmptyState'
+import ReviewPanel from '../Components/ReviewPanel'
+import CheckoutSuccess from '../Components/CheckoutSuccess'
 import { api } from '../lib/api'
-import { formatEGP } from '../lib/format'
 import { useCartItems } from '../hooks/useCartItems'
 import { useToast } from '../hooks/useToast'
-import AddressForm from '../Components/AddressForm'
 import '../Styles/CheckoutPage.css'
 
 function CheckoutPage() {
@@ -107,14 +107,7 @@ function CheckoutPage() {
   }
 
   if (successOrder) {
-    return (
-      <section className="checkout-success app-container">
-        <h1 className="t-display-l">Order confirmed</h1>
-        <p>Order number: <strong>{successOrder.order_number}</strong></p>
-        <p>Total: <strong>{formatEGP(successOrder.total)}</strong></p>
-        <Link className="checkout-success__cta" to={`/orders/${successOrder.id}`}>View order</Link>
-      </section>
-    )
+    return <CheckoutSuccess order={successOrder} />
   }
 
   if (loading) {
@@ -139,59 +132,24 @@ function CheckoutPage() {
         </div>
       )}
       <form className="checkout-page__layout" onSubmit={submitOrder}>
-        <div className="checkout-page__panel">
-          <h2 className="t-heading">Delivery details</h2>
-          {addresses.map((address) => (
-            <label className="checkout-address" key={address.id}>
-              <input
-                type="radio"
-                name="address"
-                value={address.id}
-                checked={deliveryMode === 'saved' && selectedAddressId === String(address.id)}
-                onChange={() => {
-                  setDeliveryMode('saved')
-                  setSelectedAddressId(String(address.id))
-                }}
-              />
-              <span>
-                <strong>{address.recipient_name}</strong>
-                <span>{address.street}, {address.city} {address.postal_code}</span>
-                <span>{address.phone}</span>
-              </span>
-            </label>
-          ))}
-          {addresses.length > 0 && (
-            <label className="checkout-address checkout-address--new">
-              <input
-                type="radio"
-                name="address"
-                checked={deliveryMode === 'new'}
-                onChange={() => setDeliveryMode('new')}
-              />
-              <span>Deliver to a new address</span>
-            </label>
-          )}
-          {deliveryMode === 'new' && (
-            <div className="checkout-page__new-address">
-              <AddressForm
-                key="checkout-new-address"
-                onSubmit={createDeliveryAddress}
-                onCancel={addresses.length > 0 ? () => setDeliveryMode('saved') : undefined}
-                submitLabel="Save delivery address"
-              />
-            </div>
-          )}
-          <h2 className="t-heading">Payment method</h2>
-          <p className="checkout-payment">Cash on delivery</p>
-          <button
-            className="checkout-page__submit"
-            type="submit"
-            disabled={pending || deliveryMode === 'new' || !selectedAddressId}
-          >
-            {pending ? 'Placing order...' : 'Place order'}
-          </button>
-        </div>
-        <OrderSummary subtotal={subtotal} itemCount={count} showCta={false} />
+        <AddressPicker
+          addresses={addresses}
+          deliveryMode={deliveryMode}
+          selectedAddressId={selectedAddressId}
+          onSelectAddress={(addressId) => {
+            setDeliveryMode('saved')
+            setSelectedAddressId(String(addressId))
+          }}
+          onSelectNewAddress={() => setDeliveryMode('new')}
+          onCancelNewAddress={() => setDeliveryMode('saved')}
+          onCreateAddress={createDeliveryAddress}
+        />
+        <ReviewPanel
+          subtotal={subtotal}
+          itemCount={count}
+          pending={pending}
+          disabled={deliveryMode === 'new' || !selectedAddressId}
+        />
       </form>
     </section>
   )
